@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calidad de Software - Proyecto ACA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0 80px;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-section p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .icon-box {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin: 0 auto 20px;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 10px 0;
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: scale(1.02);
+        }
+
+        .score-display {
+            font-size: 3rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .score-excellent { color: #27ae60; }
+        .score-good { color: #2ecc71; }
+        .score-average { color: #f39c12; }
+        .score-poor { color: #e74c3c; }
+
+        .progress-bar {
+            height: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .nav-pills .nav-link {
+            color: var(--primary-color);
+            margin: 5px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-pills .nav-link.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .feature-list li:before {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: var(--success-color);
+            margin-right: 10px;
+        }
+
+        .evaluation-form {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-primary-custom:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 0;
+            margin-top: 50px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+
+        .table-custom {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .badge-custom {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="#"><strong><i class="fas fa-code-branch"></i> Calidad de Software</strong></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#normas">Normas</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#modelos">Modelos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#estandares">Estándares</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#codigo">Código</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#pruebas">Pruebas</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#evaluador">Evaluador</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#conclusiones">Conclusiones</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero-section" id="inicio">
+            <div class="container">
+                <h1><i class="fas fa-check-circle"></i> Calidad de Software</h1>
+                <p>Guía Completa para el Desarrollo de Proyectos en Entornos Educativos y Reales</p>
+                <a href="#evaluador" class="btn btn-primary-custom btn-lg">
+                    <i class="fas fa-calculator"></i> Evaluar Aplicación
+                </a>
+            </div>
+        </section>
+
+        <div class="container mb-5">
+            <!-- Introducción -->
+            <div class="section-card">
+                <h2 class="section-title"><i class="fas fa-info-circle"></i> ¿Qué es la Calidad de Software?</h2>
+                <div class="row">
+                    <div class="col-md-12">
+                        <p class="lead">La <strong>Calidad de Software</strong> es el grado en que un sistema, componente o proceso cumple con los requisitos especificados y las necesidades o expectativas del cliente o usuario.</p>
+                        <p>Se refiere a las características que debe tener un producto de software para satisfacer las necesidades explícitas e implícitas de los usuarios, cumpliendo con estándares y normas internacionales.</p>
+
+                        <div class="row mt-4">
+                            <div class="col-md-4">
+                                <div class="icon-box">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h5 class="text-center">Confiabilidad</h5>
+                                <p class="text-center">El software funciona correctamente sin fallos</p>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="icon-box">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <h5 class="text-center">Usabilidad</h5>
+                                <p class="text-center">Fácil de usar e intuitivo para los usuarios</p>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="icon-box">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                </div>
+                                <h5 class="text-center">Eficiencia</h5>
+                                <p class="text-center">Uso óptimo de recursos del sistema</p>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info mt-4">
+                            <h5><i class="fas fa-lightbulb"></i> Importancia en Entornos Educativos</h5>
+                            <p>En proyectos educativos, la calidad del software es fundamental para:</p>
+                            <ul>
+                                <li>Garantizar una experiencia de aprendizaje efectiva</li>
+                                <li>Facilitar la comprensión de conceptos complejos</li>
+                                <li>Preparar a los estudiantes para entornos profesionales</li>
+                                <li>Promover buenas prácticas de desarrollo desde el inicio</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Normas -->
+            <div class="section-card" id="normas">
+                <h2 class="section-title"><i class="fas fa-file-contract"></i> Normas de Calidad de Software</h2>
+                <div class="row">
+                    <div class="col-md-12">
+                        <p class="lead">Las normas establecen directrices y criterios estandarizados para evaluar y garantizar la calidad del software.</p>
+
+                        <div class="metric-card">
+                            <h4><i class="fas fa-certificate"></i> ISO/IEC 25010:2011 (SQuaRE)</h4>
+                            <p><strong>Systems and Software Quality Requirements and Evaluation</strong></p>
+                            <p>Es el estándar internacional más reconocido que define el modelo de calidad para productos de software. Reemplaza a la ISO/IEC 9126.</p>
+
+                            <h5 class="mt-3">Características de Calidad:</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul class="feature-list">
+                                        <li><strong>Funcionalidad:</strong> Completitud, corrección, pertinencia</li>
+                                        <li><strong>Eficiencia de desempeño:</strong> Tiempo, recursos, capacidad</li>
+                                        <li><strong>Compatibilidad:</strong> Coexistencia, interoperabilidad</li>
+                                        <li><strong>Usabilidad:</strong> Reconocibilidad, aprendizaje, operabilidad</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="feature-list">
+                                        <li><strong>Confiabilidad:</strong> Madurez, disponibilidad, tolerancia a fallos</li>
+                                        <li><strong>Seguridad:</strong> Confidencialidad, integridad, autenticidad</li>
+                                        <li><strong>Mantenibilidad:</strong> Modularidad, reusabilidad, analizabilidad</li>
+                                        <li><strong>Portabilidad:</strong> Adaptabilidad, instalabilidad, reemplazabilidad</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <h4><i class="fas fa-certificate"></i> ISO/IEC 9001:2015</h4>
+                            <p>Sistema de Gestión de Calidad aplicable a cualquier organización, incluidas las de desarrollo de software.</p>
+                            <ul>
+                                <li>Enfoque basado en procesos</li>
+                                <li>Mejora continua</li>
+                                <li>Satisfacción del cliente</li>
+                                <li>Liderazgo y compromiso</li>
+                            </ul>
+                        </div>
+
+                        <div class="metric-card">
+                            <h4><i class="fas fa-certificate"></i> ISO/IEC 12207</h4>
+                            <p>Establece un marco común para los procesos del ciclo de vida del software.</p>
+                            <ul>
+                                <li>Procesos principales: Adquisición, suministro, desarrollo, operación, mantenimiento</li>
+                                <li>Procesos de soporte: Documentación, gestión de configuración, aseguramiento de calidad</li>
+                                <li>Procesos organizativos: Gestión, infraestructura, mejora, capacitación</li>
+                            </ul>
+                        </div>
+
+                        <div class="metric-card">
+                            <h4><i class="fas fa-certificate"></i> IEEE 730</h4>
+                            <p>Estándar para Planes de Aseguramiento de la Calidad del Software (SQA).</p>
+                            <ul>
+                                <li>Define el contenido y estructura de los planes SQA</li>
+                                <li>Actividades de revisión y auditoría</li>
+                                <li>Gestión de no conformidades</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modelos -->
+            <div class="section-card" id="modelos">
+                <h2 class="section-title"><i class="fas fa-project-diagram"></i> Modelos de Calidad de Software</h2>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-layer-group"></i> CMMI (Capability Maturity Model Integration)</h4>
+                    <p>Modelo de mejora de procesos que ayuda a las organizaciones a mejorar su rendimiento.</p>
+
+                    <h5>Niveles de Madurez:</h5>
+                    <table class="table table-custom mt-3">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Nivel</th>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge bg-danger">Nivel 1</span></td>
+                                <td><strong>Inicial</strong></td>
+                                <td>Procesos impredecibles, mal controlados y reactivos</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-warning">Nivel 2</span></td>
+                                <td><strong>Gestionado</strong></td>
+                                <td>Procesos caracterizados para proyectos, a menudo reactivos</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-info">Nivel 3</span></td>
+                                <td><strong>Definido</strong></td>
+                                <td>Procesos caracterizados para la organización, proactivos</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-primary">Nivel 4</span></td>
+                                <td><strong>Cuantitativamente Gestionado</strong></td>
+                                <td>Procesos medidos y controlados</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-success">Nivel 5</span></td>
+                                <td><strong>Optimizado</strong></td>
+                                <td>Enfoque en la mejora continua</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-layer-group"></i> Modelo McCall</h4>
+                    <p>Uno de los primeros modelos de calidad, organiza los factores de calidad en tres perspectivas:</p>
+                    <div class="row mt-3">
+                        <div class="col-md-4">
+                            <h5><i class="fas fa-cogs"></i> Operación del Producto</h5>
+                            <ul>
+                                <li>Corrección</li>
+                                <li>Confiabilidad</li>
+                                <li>Eficiencia</li>
+                                <li>Integridad</li>
+                                <li>Usabilidad</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h5><i class="fas fa-exchange-alt"></i> Transición del Producto</h5>
+                            <ul>
+                                <li>Portabilidad</li>
+                                <li>Reusabilidad</li>
+                                <li>Interoperabilidad</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h5><i class="fas fa-wrench"></i> Revisión del Producto</h5>
+                            <ul>
+                                <li>Mantenibilidad</li>
+                                <li>Flexibilidad</li>
+                                <li>Testeabilidad</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-layer-group"></i> Modelo de Boehm</h4>
+                    <p>Organiza las características de calidad en una jerarquía de tres niveles:</p>
+                    <ul>
+                        <li><strong>Nivel Alto:</strong> Utilidad general (usabilidad como tal, mantenibilidad, portabilidad)</li>
+                        <li><strong>Nivel Intermedio:</strong> Características intermedias que contribuyen a la utilidad</li>
+                        <li><strong>Nivel Bajo:</strong> Características primitivas directamente medibles</li>
+                    </ul>
+                </div>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-layer-group"></i> Modelo ISO/IEC 25010</h4>
+                    <p>El modelo más actual y utilizado, divide la calidad en dos áreas:</p>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <h5>Calidad Interna y Externa</h5>
+                            <p>8 características principales mencionadas anteriormente en la sección de Normas</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Calidad en Uso</h5>
+                            <ul>
+                                <li>Efectividad</li>
+                                <li>Eficiencia</li>
+                                <li>Satisfacción</li>
+                                <li>Ausencia de riesgo</li>
+                                <li>Cobertura de contexto</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estándares -->
+            <div class="section-card" id="estandares">
+                <h2 class="section-title"><i class="fas fa-ruler-combined"></i> Estándares de Calidad</h2>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-code"></i> Estándares de Codificación</h4>
+                    <p>Conjuntos de directrices y mejores prácticas para escribir código.</p>
+
+                    <h5>Estándares Populares por Lenguaje:</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="feature-list">
+                                <li><strong>JavaScript:</strong> Airbnb Style Guide, StandardJS, Google JavaScript Style Guide</li>
+                                <li><strong>Python:</strong> PEP 8, Google Python Style Guide</li>
+                                <li><strong>Java:</strong> Oracle Code Conventions, Google Java Style Guide</li>
+                                <li><strong>C#:</strong> Microsoft C# Coding Conventions</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="feature-list">
+                                <li><strong>PHP:</strong> PSR-1, PSR-2, PSR-12 (PHP-FIG)</li>
+                                <li><strong>Ruby:</strong> Ruby Style Guide</li>
+                                <li><strong>Go:</strong> Effective Go</li>
+                                <li><strong>TypeScript:</strong> TSLint, ESLint con TypeScript</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-database"></i> Estándares de Bases de Datos</h4>
+                    <ul>
+                        <li><strong>SQL:</strong> ANSI SQL, ISO/IEC 9075</li>
+                        <li><strong>Normalización:</strong> Formas normales (1NF a 5NF, BCNF)</li>
+                        <li><strong>Nomenclatura:</strong> Convenciones para tablas, campos, índices</li>
+                    </ul>
+                </div>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-network-wired"></i> Estándares Web</h4>
+                    <ul>
+                        <li><strong>W3C:</strong> HTML5, CSS3, WAI-ARIA (Accesibilidad)</li>
+                        <li><strong>WCAG:</strong> Web Content Accessibility Guidelines</li>
+                        <li><strong>REST:</strong> Principios para APIs RESTful</li>
+                        <li><strong>OAuth:</strong> Estándar de autorización</li>
+                        <li><strong>JWT:</strong> JSON Web Tokens para autenticación</li>
+                    </ul>
+                </div>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-shield-alt"></i> Estándares de Seguridad</h4>
+                    <ul>
+                        <li><strong>OWASP Top 10:</strong> Las 10 vulnerabilidades más críticas</li>
+                        <li><strong>CWE:</strong> Common Weakness Enumeration</li>
+                        <li><strong>CVE:</strong> Common Vulnerabilities and Exposures</li>
+                        <li><strong>PCI DSS:</strong> Payment Card Industry Data Security Standard</li>
+                        <li><strong>GDPR:</strong> General Data Protection Regulation (protección de datos)</li>
+                    </ul>
+                </div>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-file-alt"></i> Estándares de Documentación</h4>
+                    <ul>
+                        <li><strong>JSDoc:</strong> Documentación de código JavaScript</li>
+                        <li><strong>Javadoc:</strong> Documentación de código Java</li>
+                        <li><strong>Doxygen:</strong> Generador de documentación multi-lenguaje</li>
+                        <li><strong>Swagger/OpenAPI:</strong> Documentación de APIs</li>
+                        <li><strong>Markdown:</strong> Formato estándar para README y documentación</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Código y Programación -->
+            <div class="section-card" id="codigo">
+                <h2 class="section-title"><i class="fas fa-code"></i> Código y Programación de Calidad</h2>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-check-double"></i> Principios SOLID</h4>
+                    <p>Cinco principios fundamentales de la programación orientada a objetos:</p>
+                    <table class="table table-custom mt-3">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Principio</th>
+                                <th>Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>S</strong> - Single Responsibility</td>
+                                <td>Una clase debe tener una única responsabilidad</td>
+                            </tr>
+                            <tr>
+                                <td><strong>O</strong> - Open/Closed</td>
+                                <td>Abierto para extensión, cerrado para modificación</td>
+                            </tr>
+                            <tr>
+                                <td><strong>L</strong> - Liskov Substitution</td>
+                                <td>Las clases derivadas deben ser sustituibles por sus clases base</td>
+                            </tr>
+                            <tr>
+                                <td><strong>I</strong> - Interface Segregation</td>
+                                <td>Muchas interfaces específicas son mejores que una general</td>
+                            </tr>
+                            <tr>
+                                <td><strong>D</strong> - Dependency Inversion</td>
+                                <td>Depender de abstracciones, no de concreciones</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-broom"></i> Clean Code (Código Limpio)</h4>
+                    <p>Principios propuestos por Robert C. Martin:</p>
+                    <ul class="feature-list">
+                        <li><strong>Nombres significativos:</strong> Variables, funciones y clases con nombres claros</li>
+                        <li><strong>Funciones pequeñas:</strong> Hacer una sola cosa y hacerla bien</li>
+                        <li><strong>Comentarios cuando sea necesario:</strong> El código debe autoexplicarse</li>
+                        <li><strong>Formato consistente:</strong> Indentación, espaciado uniforme</li>
+                        <li><strong>DRY (Don't Repeat Yourself):</strong> Evitar duplicación de código</li>
+                        <li><strong>Manejo de errores:</strong> No ignorar excepciones</li>
+                        <li><strong>Testing:</strong> Escribir pruebas unitarias</li>
+                    </ul>
+                </div>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-puzzle-piece"></i> Patrones de Diseño</h4>
+                    <p>Soluciones reutilizables a problemas comunes en el diseño de software:</p>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h5>Creacionales</h5>
+                            <ul>
+                                <li>Singleton</li>
+                                <li>Factory Method</li>
+                                <li>Abstract Factory</li>
+                                <li>Builder</li>
+                                <li>Prototype</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h5>Estructurales</h5>
+                            <ul>
+                                <li>Adapter</li>
+                                <li>Bridge</li>
+                                <li>Composite</li>
+                                <li>Decorator</li>
+                                <li>Facade</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h5>Comportamiento</h5>
+                            <ul>
+                                <li>Observer</li>
+                                <li>Strategy</li>
+                                <li>Command</li>
+                                <li>Iterator</li>
+                                <li>State</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-code-branch"></i> Control de Versiones</h4>
+                    <p>Buenas prácticas con Git:</p>
+                    <ul class="feature-list">
+                        <li><strong>Commits atómicos:</strong> Un cambio lógico por commit</li>
+                        <li><strong>Mensajes descriptivos:</strong> Explicar el "qué" y el "por qué"</li>
+                        <li><strong>Branching strategy:</strong> Git Flow, GitHub Flow, Trunk Based Development</li>
+                        <li><strong>Pull Requests:</strong> Revisión de código antes de merge</li>
+                        <li><strong>.gitignore:</strong> No versionar archivos generados o sensibles</li>
+                    </ul>
+                </div>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-chart-line"></i> Métricas de Código</h4>
+                    <table class="table table-custom">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Métrica</th>
+                                <th>Descripción</th>
+                                <th>Valor Recomendado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Complejidad Ciclomática</td>
+                                <td>Número de caminos independientes a través del código</td>
+                                <td>< 10</td>
+                            </tr>
+                            <tr>
+                                <td>Cobertura de Código</td>
+                                <td>Porcentaje de código cubierto por pruebas</td>
+                                <td>> 80%</td>
+                            </tr>
+                            <tr>
+                                <td>Deuda Técnica</td>
+                                <td>Tiempo estimado para arreglar problemas de código</td>
+                                <td>< 5% del tiempo del proyecto</td>
+                            </tr>
+                            <tr>
+                                <td>Duplicación de Código</td>
+                                <td>Porcentaje de código duplicado</td>
+                                <td>< 3%</td>
+                            </tr>
+                            <tr>
+                                <td>Líneas de Código por Función</td>
+                                <td>Tamaño promedio de funciones</td>
+                                <td>< 20 líneas</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Pruebas y Evaluación -->
+            <div class="section-card" id="pruebas">
+                <h2 class="section-title"><i class="fas fa-vial"></i> Pruebas y Evaluación</h2>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-layer-group"></i> Niveles de Pruebas</h4>
+                    <table class="table table-custom">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Nivel</th>
+                                <th>Descripción</th>
+                                <th>Responsable</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Pruebas Unitarias</strong></td>
+                                <td>Verifican funciones individuales o métodos</td>
+                                <td>Desarrolladores</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pruebas de Integración</strong></td>
+                                <td>Verifican la interacción entre módulos</td>
+                                <td>Desarrolladores/QA</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pruebas de Sistema</strong></td>
+                                <td>Verifican el sistema completo</td>
+                                <td>Equipo QA</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pruebas de Aceptación</strong></td>
+                                <td>Verifican que cumple requisitos del usuario</td>
+                                <td>Usuarios/Clientes</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-clipboard-check"></i> Tipos de Pruebas</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Funcionales</h5>
+                            <ul class="feature-list">
+                                <li>Pruebas de Caja Negra</li>
+                                <li>Pruebas de Regresión</li>
+                                <li>Pruebas de Humo</li>
+                                <li>Pruebas de Sanidad</li>
+                                <li>Pruebas de Usuario</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>No Funcionales</h5>
+                            <ul class="feature-list">
+                                <li>Pruebas de Rendimiento</li>
+                                <li>Pruebas de Carga</li>
+                                <li>Pruebas de Estrés</li>
+                                <li>Pruebas de Seguridad</li>
+                                <li>Pruebas de Usabilidad</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-tools"></i> Herramientas de Testing</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>JavaScript/Node.js</h5>
+                            <ul>
+                                <li><strong>Jest:</strong> Framework de testing completo</li>
+                                <li><strong>Mocha + Chai:</strong> Framework flexible</li>
+                                <li><strong>Cypress:</strong> E2E testing</li>
+                                <li><strong>Playwright:</strong> Testing de navegadores</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Otros Lenguajes</h5>
+                            <ul>
+                                <li><strong>JUnit:</strong> Java</li>
+                                <li><strong>pytest:</strong> Python</li>
+                                <li><strong>NUnit:</strong> .NET/C#</li>
+                                <li><strong>PHPUnit:</strong> PHP</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-robot"></i> Automatización de Pruebas</h4>
+                    <p>Beneficios de automatizar:</p>
+                    <ul class="feature-list">
+                        <li>Ejecución rápida y repetible</li>
+                        <li>Detección temprana de errores</li>
+                        <li>Reducción de costos a largo plazo</li>
+                        <li>Mejor cobertura de pruebas</li>
+                        <li>CI/CD: Integración y despliegue continuos</li>
+                    </ul>
+
+                    <h5 class="mt-3">Herramientas CI/CD:</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul>
+                                <li>Jenkins</li>
+                                <li>GitHub Actions</li>
+                                <li>GitLab CI</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul>
+                                <li>CircleCI</li>
+                                <li>Travis CI</li>
+                                <li>Azure DevOps</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-bug"></i> Gestión de Defectos</h4>
+                    <p>Ciclo de vida de un defecto:</p>
+                    <ol>
+                        <li><strong>Nuevo:</strong> Defecto reportado</li>
+                        <li><strong>Asignado:</strong> Asignado a desarrollador</li>
+                        <li><strong>En Progreso:</strong> Siendo corregido</li>
+                        <li><strong>Corregido:</strong> Solución implementada</li>
+                        <li><strong>Verificado:</strong> QA confirma la corrección</li>
+                        <li><strong>Cerrado:</strong> Defecto resuelto</li>
+                    </ol>
+
+                    <h5>Herramientas de Tracking:</h5>
+                    <ul>
+                        <li>Jira</li>
+                        <li>Bugzilla</li>
+                        <li>GitHub Issues</li>
+                        <li>Azure DevOps Boards</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Evaluador de Calidad -->
+            <div class="section-card" id="evaluador">
+                <h2 class="section-title"><i class="fas fa-calculator"></i> Evaluador de Calidad de Software</h2>
+                <p class="lead">Herramienta para evaluar la calidad de aplicaciones educativas basada en ISO/IEC 25010</p>
+
+                <div class="evaluation-form">
+                    <h4 class="text-center mb-4">Evaluación Cuantitativa (0-5)</h4>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-4">
+                                <label class="form-label"><strong>1. Funcionalidad (Peso: 20%)</strong></label>
+                                <p class="text-muted small">Completitud, corrección, pertinencia de las funciones</p>
+                                <input type="range" class="form-range" min="0" max="5" step="0.1" v-model.number="metrics.functionality" @input="calculateScore">
+                                <div class="d-flex justify-content-between">
+                                    <span>0</span>
+                                    <span class="badge bg-primary">{{ metrics.functionality }}</span>
+                                    <span>5</span>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label"><strong>2. Eficiencia de Desempeño (Peso: 15%)</strong></label>
+                                <p class="text-muted small">Tiempo de respuesta, uso de recursos</p>
+                                <input type="range" class="form-range" min="0" max="5" step="0.1" v-model.number="metrics.efficiency" @input="calculateScore">
+                                <div class="d-flex justify-content-between">
+                                    <span>0</span>
+                                    <span class="badge bg-primary">{{ metrics.efficiency }}</span>
+                                    <span>5</span>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label"><strong>3. Usabilidad (Peso: 20%)</strong></label>
+                                <p class="text-muted small">Facilidad de uso, aprendizaje, interfaz intuitiva</p>
+                                <input type="range" class="form-range" min="0" max="5" step="0.1" v-model.number="metrics.usability" @input="calculateScore">
+                                <div class="d-flex justify-content-between">
+                                    <span>0</span>
+                                    <span class="badge bg-primary">{{ metrics.usability }}</span>
+                                    <span>5</span>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label"><strong>4. Confiabilidad (Peso: 15%)</strong></label>
+                                <p class="text-muted small">Madurez, disponibilidad, tolerancia a fallos</p>
+                                <input type="range" class="form-range" min="0" max="5" step="0.1" v-model.number="metrics.reliability" @input="calculateScore">
+                                <div class="d-flex justify-content-between">
+                                    <span>0</span>
+                                    <span class="badge bg-primary">{{ metrics.reliability }}</span>
+                                    <span>5</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="mb-4">
+                                <label class="form-label"><strong>5. Seguridad (Peso: 15%)</strong></label>
+                                <p class="text-muted small">Confidencialidad, integridad, autenticación</p>
+                                <input type="range" class="form-range" min="0" max="5" step="0.1" v-model.number="metrics.security" @input="calculateScore">
+                                <div class="d-flex justify-content-between">
+                                    <span>0</span>
+                                    <span class="badge bg-primary">{{ metrics.security }}</span>
+                                    <span>5</span>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label"><strong>6. Mantenibilidad (Peso: 10%)</strong></label>
+                                <p class="text-muted small">Modularidad, reusabilidad, analizabilidad</p>
+                                <input type="range" class="form-range" min="0" max="5" step="0.1" v-model.number="metrics.maintainability" @input="calculateScore">
+                                <div class="d-flex justify-content-between">
+                                    <span>0</span>
+                                    <span class="badge bg-primary">{{ metrics.maintainability }}</span>
+                                    <span>5</span>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label"><strong>7. Portabilidad (Peso: 5%)</strong></label>
+                                <p class="text-muted small">Adaptabilidad, instalabilidad</p>
+                                <input type="range" class="form-range" min="0" max="5" step="0.1" v-model.number="metrics.portability" @input="calculateScore">
+                                <div class="d-flex justify-content-between">
+                                    <span>0</span>
+                                    <span class="badge bg-primary">{{ metrics.portability }}</span>
+                                    <span>5</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <!-- Resultado -->
+                    <div class="text-center">
+                        <h3>Calificación Final</h3>
+                        <div class="score-display" :class="getScoreClass(finalScore)">
+                            {{ finalScore.toFixed(2) }} / 5.00
+                        </div>
+
+                        <div class="progress mb-4" style="height: 40px;">
+                            <div class="progress-bar" :class="getProgressClass(finalScore)"
+                                 :style="{width: (finalScore/5*100) + '%'}"
+                                 role="progressbar">
+                                {{ (finalScore/5*100).toFixed(1) }}%
+                            </div>
+                        </div>
+
+                        <h4>
+                            <span class="badge badge-custom" :class="getBadgeClass(finalScore)">
+                                {{ getQualityLabel(finalScore) }}
+                            </span>
+                        </h4>
+
+                        <div class="alert" :class="getAlertClass(finalScore)" role="alert">
+                            <strong>{{ getRecommendation(finalScore) }}</strong>
+                        </div>
+                    </div>
+
+                    <!-- Desglose por métrica -->
+                    <div class="mt-4">
+                        <h5>Desglose Detallado</h5>
+                        <table class="table table-custom">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Característica</th>
+                                    <th>Puntuación</th>
+                                    <th>Peso</th>
+                                    <th>Contribución</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Funcionalidad</td>
+                                    <td>{{ metrics.functionality }}/5</td>
+                                    <td>20%</td>
+                                    <td>{{ (metrics.functionality * 0.20).toFixed(2) }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Eficiencia</td>
+                                    <td>{{ metrics.efficiency }}/5</td>
+                                    <td>15%</td>
+                                    <td>{{ (metrics.efficiency * 0.15).toFixed(2) }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Usabilidad</td>
+                                    <td>{{ metrics.usability }}/5</td>
+                                    <td>20%</td>
+                                    <td>{{ (metrics.usability * 0.20).toFixed(2) }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Confiabilidad</td>
+                                    <td>{{ metrics.reliability }}/5</td>
+                                    <td>15%</td>
+                                    <td>{{ (metrics.reliability * 0.15).toFixed(2) }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Seguridad</td>
+                                    <td>{{ metrics.security }}/5</td>
+                                    <td>15%</td>
+                                    <td>{{ (metrics.security * 0.15).toFixed(2) }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Mantenibilidad</td>
+                                    <td>{{ metrics.maintainability }}/5</td>
+                                    <td>10%</td>
+                                    <td>{{ (metrics.maintainability * 0.10).toFixed(2) }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Portabilidad</td>
+                                    <td>{{ metrics.portability }}/5</td>
+                                    <td>5%</td>
+                                    <td>{{ (metrics.portability * 0.05).toFixed(2) }}</td>
+                                </tr>
+                                <tr class="table-primary">
+                                    <td colspan="3"><strong>TOTAL</strong></td>
+                                    <td><strong>{{ finalScore.toFixed(2) }}</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button class="btn btn-primary-custom btn-lg" @click="resetMetrics">
+                            <i class="fas fa-redo"></i> Resetear Evaluación
+                        </button>
+                        <button class="btn btn-success btn-lg ms-2" @click="loadExampleEvaluation">
+                            <i class="fas fa-file-alt"></i> Cargar Evaluación de Ejemplo (auctionRM)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Evaluación del Aplicativo Educativo -->
+                <div class="mt-5">
+                    <h3 class="text-center"><i class="fas fa-graduation-cap"></i> Evaluación del Aplicativo Educativo: auctionRM</h3>
+                    <div class="metric-card">
+                        <h4>Aplicación: Sistema de Subastas de Cartas (Rick and Morty)</h4>
+                        <p><strong>Descripción:</strong> Aplicación web educativa que simula un sistema de subastas en tiempo real donde los usuarios pueden pujar por cartas coleccionables.</p>
+
+                        <h5 class="mt-4">Análisis Detallado:</h5>
+
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <div class="alert alert-success">
+                                    <h6><i class="fas fa-check-circle"></i> Fortalezas</h6>
+                                    <ul>
+                                        <li>Interfaz intuitiva y atractiva</li>
+                                        <li>Uso de frameworks modernos (Vue.js, Bootstrap)</li>
+                                        <li>Sistema de autenticación implementado</li>
+                                        <li>Funcionalidad de subasta en tiempo real</li>
+                                        <li>Gestión de sesiones y perfiles de usuario</li>
+                                        <li>Diseño responsivo</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="alert alert-warning">
+                                    <h6><i class="fas fa-exclamation-triangle"></i> Áreas de Mejora</h6>
+                                    <ul>
+                                        <li>Dependencia de localStorage (falta backend persistente)</li>
+                                        <li>Sin validación de seguridad robusta</li>
+                                        <li>Falta de pruebas automatizadas</li>
+                                        <li>Código sin documentación técnica</li>
+                                        <li>No hay manejo de errores robusto</li>
+                                        <li>Falta de accesibilidad (ARIA labels)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h5 class="mt-4">Calificación por Categoría:</h5>
+                        <table class="table table-custom">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Característica</th>
+                                    <th>Puntuación</th>
+                                    <th>Justificación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Funcionalidad</strong></td>
+                                    <td><span class="badge bg-success">4.0/5</span></td>
+                                    <td>Implementa las funciones principales correctamente, aunque falta persistencia real</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Eficiencia</strong></td>
+                                    <td><span class="badge bg-info">3.5/5</span></td>
+                                    <td>Buen rendimiento en cliente, pero uso intensivo de localStorage puede ser problemático</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Usabilidad</strong></td>
+                                    <td><span class="badge bg-success">4.2/5</span></td>
+                                    <td>Interfaz intuitiva y moderna, fácil de navegar</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Confiabilidad</strong></td>
+                                    <td><span class="badge bg-warning">3.0/5</span></td>
+                                    <td>Funciona bien en condiciones normales, pero sin manejo robusto de errores</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Seguridad</strong></td>
+                                    <td><span class="badge bg-danger">2.5/5</span></td>
+                                    <td>Seguridad limitada por usar localStorage, sin encriptación ni validación backend</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Mantenibilidad</strong></td>
+                                    <td><span class="badge bg-info">3.3/5</span></td>
+                                    <td>Código organizado pero falta documentación y comentarios</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Portabilidad</strong></td>
+                                    <td><span class="badge bg-success">4.5/5</span></td>
+                                    <td>Funciona en cualquier navegador moderno, fácil de desplegar</td>
+                                </tr>
+                                <tr class="table-success">
+                                    <td colspan="2"><strong>CALIFICACIÓN FINAL</strong></td>
+                                    <td><h4><span class="badge bg-success">3.57/5.00</span></h4></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="alert alert-info mt-4">
+                            <h5><i class="fas fa-lightbulb"></i> Recomendaciones para Mejorar</h5>
+                            <ol>
+                                <li><strong>Implementar backend:</strong> Usar Node.js/Express con base de datos (MongoDB, PostgreSQL)</li>
+                                <li><strong>Agregar testing:</strong> Jest para unitarias, Cypress para E2E</li>
+                                <li><strong>Mejorar seguridad:</strong> JWT para autenticación, validación de inputs, HTTPS</li>
+                                <li><strong>Documentación:</strong> README completo, JSDoc para funciones</li>
+                                <li><strong>Accesibilidad:</strong> Agregar ARIA labels, mejorar navegación por teclado</li>
+                                <li><strong>CI/CD:</strong> GitHub Actions para testing y despliegue automático</li>
+                                <li><strong>Manejo de errores:</strong> Try-catch, mensajes de error claros al usuario</li>
+                                <li><strong>Optimización:</strong> Lazy loading de imágenes, code splitting</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conclusiones -->
+            <div class="section-card" id="conclusiones">
+                <h2 class="section-title"><i class="fas fa-flag-checkered"></i> Conclusiones</h2>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-check-circle"></i> Conclusiones Generales</h4>
+                    <ol>
+                        <li class="mb-3">
+                            <strong>La calidad de software es fundamental en el desarrollo moderno:</strong>
+                            <p>No es opcional, sino un requisito esencial para el éxito de cualquier proyecto de software, especialmente en entornos educativos donde se forman los futuros profesionales.</p>
+                        </li>
+                        <li class="mb-3">
+                            <strong>Los estándares y normas proporcionan un marco de referencia:</strong>
+                            <p>ISO/IEC 25010, CMMI y otras normas ofrecen criterios objetivos para evaluar y mejorar la calidad del software, permitiendo mediciones cuantificables y comparables.</p>
+                        </li>
+                        <li class="mb-3">
+                            <strong>La calidad debe integrarse desde el inicio:</strong>
+                            <p>Implementar prácticas de calidad desde las primeras etapas del desarrollo es más eficiente y económico que corregir problemas después.</p>
+                        </li>
+                        <li class="mb-3">
+                            <strong>Las pruebas automatizadas son esenciales:</strong>
+                            <p>La automatización de pruebas permite detectar errores tempranamente, reduce costos y acelera el ciclo de desarrollo manteniendo la calidad.</p>
+                        </li>
+                        <li class="mb-3">
+                            <strong>El código limpio facilita el mantenimiento:</strong>
+                            <p>Seguir principios como SOLID y Clean Code no solo mejora la calidad inmediata, sino que reduce significativamente los costos de mantenimiento a largo plazo.</p>
+                        </li>
+                        <li class="mb-3">
+                            <strong>La evaluación cuantitativa es objetiva y medible:</strong>
+                            <p>Utilizar métricas cuantitativas basadas en estándares internacionales permite realizar evaluaciones objetivas y tomar decisiones informadas sobre mejoras.</p>
+                        </li>
+                        <li class="mb-3">
+                            <strong>La calidad impacta directamente en la experiencia del usuario:</strong>
+                            <p>Un software de calidad no solo cumple requisitos técnicos, sino que proporciona una experiencia satisfactoria, segura y confiable al usuario final.</p>
+                        </li>
+                        <li class="mb-3">
+                            <strong>La mejora continua es clave:</strong>
+                            <p>La calidad del software no es un estado final, sino un proceso continuo de evaluación, aprendizaje y mejora.</p>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-graduation-cap"></i> Conclusiones sobre el Aplicativo Educativo Evaluado</h4>
+                    <p>El sistema de subastas "auctionRM" demuestra:</p>
+                    <ul class="feature-list">
+                        <li>Implementación sólida de funcionalidades básicas con tecnologías modernas</li>
+                        <li>Diseño intuitivo que facilita el aprendizaje de conceptos de programación web</li>
+                        <li>Potencial educativo alto para enseñar desarrollo frontend y gestión de estados</li>
+                        <li>Necesidad de mejoras en áreas críticas como seguridad y persistencia de datos</li>
+                        <li>Oportunidad de evolucionar hacia una arquitectura más robusta y profesional</li>
+                    </ul>
+                    <p class="mt-3"><strong>Calificación Final: 3.57/5.00</strong> - Calidad Buena con margen de mejora significativo</p>
+                </div>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-chart-line"></i> Impacto de la Calidad en Proyectos Educativos</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Beneficios a Corto Plazo</h5>
+                            <ul>
+                                <li>Código más fácil de entender y aprender</li>
+                                <li>Menos errores durante el desarrollo</li>
+                                <li>Mayor confianza en el producto</li>
+                                <li>Mejores calificaciones académicas</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Beneficios a Largo Plazo</h5>
+                            <ul>
+                                <li>Preparación para entornos profesionales</li>
+                                <li>Desarrollo de buenos hábitos de programación</li>
+                                <li>Portafolio de proyectos de calidad</li>
+                                <li>Ventaja competitiva en el mercado laboral</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recomendaciones -->
+            <div class="section-card" id="recomendaciones">
+                <h2 class="section-title"><i class="fas fa-lightbulb"></i> Recomendaciones</h2>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-rocket"></i> Recomendaciones para Proyectos Educativos</h4>
+
+                    <h5 class="mt-4">1. Planificación y Diseño</h5>
+                    <ul class="feature-list">
+                        <li>Definir requisitos claros antes de comenzar a programar</li>
+                        <li>Crear diagramas UML para visualizar la arquitectura</li>
+                        <li>Establecer estándares de codificación desde el inicio</li>
+                        <li>Planificar la estructura de la base de datos cuidadosamente</li>
+                        <li>Documentar decisiones de diseño importantes</li>
+                    </ul>
+
+                    <h5 class="mt-4">2. Desarrollo</h5>
+                    <ul class="feature-list">
+                        <li>Usar control de versiones (Git) desde el primer día</li>
+                        <li>Escribir código limpio y bien comentado</li>
+                        <li>Implementar manejo de errores robusto</li>
+                        <li>Seguir principios SOLID y patrones de diseño</li>
+                        <li>Realizar commits frecuentes con mensajes descriptivos</li>
+                        <li>Hacer code reviews entre compañeros de equipo</li>
+                    </ul>
+
+                    <h5 class="mt-4">3. Testing y Calidad</h5>
+                    <ul class="feature-list">
+                        <li>Escribir pruebas unitarias para funciones críticas</li>
+                        <li>Implementar pruebas de integración</li>
+                        <li>Usar herramientas de análisis estático (linters)</li>
+                        <li>Medir la cobertura de código (objetivo: >80%)</li>
+                        <li>Realizar pruebas manuales de usabilidad</li>
+                        <li>Configurar CI/CD para automatizar pruebas</li>
+                    </ul>
+
+                    <h5 class="mt-4">4. Seguridad</h5>
+                    <ul class="feature-list">
+                        <li>Nunca almacenar contraseñas en texto plano</li>
+                        <li>Validar todas las entradas del usuario</li>
+                        <li>Implementar autenticación y autorización adecuadas</li>
+                        <li>Proteger contra OWASP Top 10</li>
+                        <li>Usar HTTPS en producción</li>
+                        <li>No exponer información sensible en el frontend</li>
+                    </ul>
+
+                    <h5 class="mt-4">5. Documentación</h5>
+                    <ul class="feature-list">
+                        <li>Crear un README completo con instrucciones de instalación</li>
+                        <li>Documentar APIs con herramientas como Swagger</li>
+                        <li>Agregar comentarios JSDoc/Javadoc a funciones públicas</li>
+                        <li>Mantener un changelog de versiones</li>
+                        <li>Incluir diagramas de arquitectura</li>
+                    </ul>
+
+                    <h5 class="mt-4">6. Despliegue y Mantenimiento</h5>
+                    <ul class="feature-list">
+                        <li>Usar variables de entorno para configuración</li>
+                        <li>Implementar logging para debugging</li>
+                        <li>Configurar monitoring y alertas</li>
+                        <li>Planificar backups regulares</li>
+                        <li>Establecer un proceso de actualización</li>
+                    </ul>
+                </div>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-tools"></i> Herramientas Recomendadas</h4>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h5>Desarrollo</h5>
+                            <ul>
+                                <li>Visual Studio Code</li>
+                                <li>Git + GitHub/GitLab</li>
+                                <li>Postman (testing APIs)</li>
+                                <li>Docker (containerización)</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h5>Testing y Calidad</h5>
+                            <ul>
+                                <li>Jest / Pytest</li>
+                                <li>ESLint / Pylint</li>
+                                <li>SonarQube</li>
+                                <li>Cypress / Selenium</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h5>CI/CD y Despliegue</h5>
+                            <ul>
+                                <li>GitHub Actions</li>
+                                <li>Vercel / Netlify</li>
+                                <li>Heroku / Railway</li>
+                                <li>AWS / Google Cloud</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <h4><i class="fas fa-route"></i> Hoja de Ruta para Mejorar Calidad</h4>
+
+                    <div class="row mt-3">
+                        <div class="col-md-3">
+                            <div class="text-center">
+                                <div class="icon-box mx-auto">1</div>
+                                <h5>Mes 1-2</h5>
+                                <ul class="text-start">
+                                    <li>Establecer estándares</li>
+                                    <li>Configurar herramientas</li>
+                                    <li>Capacitación del equipo</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-center">
+                                <div class="icon-box mx-auto">2</div>
+                                <h5>Mes 3-4</h5>
+                                <ul class="text-start">
+                                    <li>Implementar testing</li>
+                                    <li>Code reviews</li>
+                                    <li>Refactorización</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-center">
+                                <div class="icon-box mx-auto">3</div>
+                                <h5>Mes 5-6</h5>
+                                <ul class="text-start">
+                                    <li>Automatización CI/CD</li>
+                                    <li>Auditoría de seguridad</li>
+                                    <li>Optimización</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-center">
+                                <div class="icon-box mx-auto">4</div>
+                                <h5>Continuo</h5>
+                                <ul class="text-start">
+                                    <li>Mejora continua</li>
+                                    <li>Actualización tecnológica</li>
+                                    <li>Evaluación periódica</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-success mt-4">
+                    <h4><i class="fas fa-star"></i> Recomendación Final</h4>
+                    <p class="lead">La calidad del software no es un lujo, sino una necesidad. Invertir tiempo en implementar buenas prácticas desde el inicio ahorrará tiempo, dinero y frustración en el futuro.</p>
+                    <p>Para estudiantes y equipos educativos: <strong>cada proyecto es una oportunidad de aprender y mejorar</strong>. Utilicen esta aplicación como guía, apliquen las recomendaciones progresivamente, y verán cómo sus proyectos alcanzan niveles profesionales.</p>
+                </div>
+            </div>
+
+            <!-- Beneficios -->
+            <div class="section-card">
+                <h2 class="section-title"><i class="fas fa-gift"></i> Beneficios de las Buenas Prácticas</h2>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="metric-card">
+                            <div class="icon-box mx-auto">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <h5 class="text-center">Reducción de Costos</h5>
+                            <ul>
+                                <li>Menos errores en producción</li>
+                                <li>Menor tiempo de debugging</li>
+                                <li>Reducción de deuda técnica</li>
+                                <li>Mantenimiento más económico</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="metric-card">
+                            <div class="icon-box mx-auto">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h5 class="text-center">Ahorro de Tiempo</h5>
+                            <ul>
+                                <li>Desarrollo más rápido</li>
+                                <li>Onboarding de nuevos miembros ágil</li>
+                                <li>Reutilización de código</li>
+                                <li>Menos tiempo en correcciones</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="metric-card">
+                            <div class="icon-box mx-auto">
+                                <i class="fas fa-smile"></i>
+                            </div>
+                            <h5 class="text-center">Satisfacción</h5>
+                            <ul>
+                                <li>Usuarios más satisfechos</li>
+                                <li>Menos quejas y reclamos</li>
+                                <li>Mejor reputación</li>
+                                <li>Mayor confianza</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-md-4">
+                        <div class="metric-card">
+                            <div class="icon-box mx-auto">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h5 class="text-center">Mayor Seguridad</h5>
+                            <ul>
+                                <li>Menos vulnerabilidades</li>
+                                <li>Protección de datos</li>
+                                <li>Cumplimiento normativo</li>
+                                <li>Reducción de riesgos</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="metric-card">
+                            <div class="icon-box mx-auto">
+                                <i class="fas fa-users-cog"></i>
+                            </div>
+                            <h5 class="text-center">Mejor Colaboración</h5>
+                            <ul>
+                                <li>Código más legible</li>
+                                <li>Estándares uniformes</li>
+                                <li>Documentación clara</li>
+                                <li>Trabajo en equipo efectivo</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="metric-card">
+                            <div class="icon-box mx-auto">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h5 class="text-center">Escalabilidad</h5>
+                            <ul>
+                                <li>Fácil agregar funcionalidades</li>
+                                <li>Arquitectura flexible</li>
+                                <li>Crecimiento sostenible</li>
+                                <li>Adaptabilidad al cambio</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Referencias -->
+            <div class="section-card">
+                <h2 class="section-title"><i class="fas fa-book"></i> Referencias y Recursos</h2>
+
+                <div class="metric-card">
+                    <h4>Normas y Estándares</h4>
+                    <ul>
+                        <li>ISO/IEC 25010:2011 - Systems and software Quality Requirements and Evaluation (SQuaRE)</li>
+                        <li>ISO/IEC 9001:2015 - Quality Management Systems</li>
+                        <li>ISO/IEC 12207 - Software Life Cycle Processes</li>
+                        <li>IEEE 730 - Standard for Software Quality Assurance Plans</li>
+                    </ul>
+                </div>
+
+                <div class="metric-card">
+                    <h4>Libros Recomendados</h4>
+                    <ul>
+                        <li>Clean Code - Robert C. Martin</li>
+                        <li>The Pragmatic Programmer - Andrew Hunt & David Thomas</li>
+                        <li>Design Patterns - Gang of Four</li>
+                        <li>Refactoring - Martin Fowler</li>
+                        <li>Test Driven Development - Kent Beck</li>
+                    </ul>
+                </div>
+
+                <div class="metric-card">
+                    <h4>Recursos Online</h4>
+                    <ul>
+                        <li>OWASP - Open Web Application Security Project</li>
+                        <li>MDN Web Docs - Mozilla Developer Network</li>
+                        <li>W3C Standards - World Wide Web Consortium</li>
+                        <li>GitHub Learning Lab</li>
+                        <li>Stack Overflow</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container text-center">
+                <p><strong>Proyecto: Calidad de Software</strong></p>
+                <p>Aplicativo Educativo para la Comprensión y Evaluación de la Calidad en el Desarrollo de Software</p>
+                <p class="text-muted">Desarrollado como proyecto académico - ACA Final Calidad de Software</p>
+                <p class="mt-3">
+                    <a href="https://github.com" target="_blank" class="text-decoration-none me-3">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                    <a href="#" class="text-decoration-none">
+                        <i class="fas fa-file-pdf"></i> Descargar Documento PDF
+                    </a>
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.js"></script>
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    metrics: {
+                        functionality: 0,
+                        efficiency: 0,
+                        usability: 0,
+                        reliability: 0,
+                        security: 0,
+                        maintainability: 0,
+                        portability: 0
+                    },
+                    finalScore: 0
+                }
+            },
+            methods: {
+                calculateScore() {
+                    this.finalScore =
+                        (this.metrics.functionality * 0.20) +
+                        (this.metrics.efficiency * 0.15) +
+                        (this.metrics.usability * 0.20) +
+                        (this.metrics.reliability * 0.15) +
+                        (this.metrics.security * 0.15) +
+                        (this.metrics.maintainability * 0.10) +
+                        (this.metrics.portability * 0.05);
+                },
+                getScoreClass(score) {
+                    if (score >= 4.5) return 'score-excellent';
+                    if (score >= 3.5) return 'score-good';
+                    if (score >= 2.5) return 'score-average';
+                    return 'score-poor';
+                },
+                getProgressClass(score) {
+                    if (score >= 4.5) return 'bg-success';
+                    if (score >= 3.5) return 'bg-info';
+                    if (score >= 2.5) return 'bg-warning';
+                    return 'bg-danger';
+                },
+                getBadgeClass(score) {
+                    if (score >= 4.5) return 'bg-success';
+                    if (score >= 3.5) return 'bg-info';
+                    if (score >= 2.5) return 'bg-warning';
+                    return 'bg-danger';
+                },
+                getAlertClass(score) {
+                    if (score >= 4.5) return 'alert-success';
+                    if (score >= 3.5) return 'alert-info';
+                    if (score >= 2.5) return 'alert-warning';
+                    return 'alert-danger';
+                },
+                getQualityLabel(score) {
+                    if (score >= 4.5) return 'EXCELENTE';
+                    if (score >= 3.5) return 'BUENO';
+                    if (score >= 2.5) return 'ACEPTABLE';
+                    if (score >= 1.5) return 'DEFICIENTE';
+                    return 'MUY DEFICIENTE';
+                },
+                getRecommendation(score) {
+                    if (score >= 4.5) return 'El software cumple con estándares de calidad excelentes. Continuar con buenas prácticas.';
+                    if (score >= 3.5) return 'El software tiene buena calidad. Se recomienda mejorar las áreas con calificación más baja.';
+                    if (score >= 2.5) return 'El software es aceptable pero requiere mejoras significativas en varias áreas.';
+                    if (score >= 1.5) return 'El software tiene calidad deficiente. Se requiere refactorización importante.';
+                    return 'El software no cumple con estándares mínimos de calidad. Se recomienda rediseño completo.';
+                },
+                resetMetrics() {
+                    this.metrics = {
+                        functionality: 0,
+                        efficiency: 0,
+                        usability: 0,
+                        reliability: 0,
+                        security: 0,
+                        maintainability: 0,
+                        portability: 0
+                    };
+                    this.finalScore = 0;
+                },
+                loadExampleEvaluation() {
+                    // Evaluación del aplicativo auctionRM
+                    this.metrics = {
+                        functionality: 4.0,
+                        efficiency: 3.5,
+                        usability: 4.2,
+                        reliability: 3.0,
+                        security: 2.5,
+                        maintainability: 3.3,
+                        portability: 4.5
+                    };
+                    this.calculateScore();
+                }
+            },
+            mounted() {
+                // Smooth scrolling para los enlaces del menú
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        const target = document.querySelector(this.getAttribute('href'));
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    });
+                });
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
